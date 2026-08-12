@@ -1,0 +1,2 @@
+export default function Help(): import("react").JSX.Element;
+//# sourceMappingURL=Help.d.ts.map

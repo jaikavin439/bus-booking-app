@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-navy-950: #0B1220;
+  --color-navy-900: #10192E;
+  --color-navy-800: #16223D;
+  --color-navy-700: #1F2E52;
+  --color-navy-600: #2A3D6B;
+  --color-amber-500: #F5A623;
+  --color-amber-400: #FFC15E;
+  --color-amber-600: #D98A0F;
+  --color-paper: #F7F6F2;
+  --color-paper-dim: #EFEDE6;
+  --color-ink: #14181F;
+  --color-ink-soft: #565D6D;
+  --color-line: #E1DED4;
+  --color-seat-available: #EFEDE6;
+  --color-seat-selected: #F5A623;
+  --color-seat-booked: #C7C2B4;
+  --color-seat-ladies: #E8A6C1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+.ticket-notch-left { position: relative; }
+.ticket-notch-right { position: relative; }
+.ticket-notch-left::before {
+  content: "";
+  position: absolute;
+  left: -10px; top: 50%;
+  transform: translateY(-50%);
+  width: 20px; height: 20px;
+  background: var(--color-paper);
+  border-radius: 999px;
+  z-index: 2;
+}
+.ticket-notch-right::after {
+  content: "";
+  position: absolute;
+  right: -10px; top: 50%;
+  transform: translateY(-50%);
+  width: 20px; height: 20px;
+  background: var(--color-paper);
+  border-radius: 999px;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 999px; }
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 2px;
+}

@@ -1,0 +1,21 @@
+export default function Help() {
+  const faqs = [
+    { q: "How do I cancel a ticket?", a: "Go to My Bookings, open the Upcoming tab, and select Cancel on the relevant booking. Refund amount is shown before you confirm." },
+    { q: "How long is my seat held for?", a: "Selected seats are held for 10 minutes while you complete passenger details and payment." },
+    { q: "Is payment on this site real?", a: "No — this is a demo booking platform. All payments are simulated and no real money is charged." },
+    { q: "Can I change passenger details after booking?", a: "Passenger details can't be edited after payment. Cancel and rebook if details need to change." },
+  ];
+  return (
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
+      <h1 className="font-display font-bold text-2xl text-ink mb-6">Help centre</h1>
+      <div className="space-y-5">
+        {faqs.map((f) => (
+          <div key={f.q} className="bg-white rounded-xl border border-line p-4">
+            <p className="font-semibold text-ink text-sm mb-1">{f.q}</p>
+            <p className="text-sm text-ink-soft">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
